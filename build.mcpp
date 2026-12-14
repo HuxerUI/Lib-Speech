@@ -1,0 +1,27 @@
+// Select the same platform implementation as CMake and configure HuxerUI library rules.
+
+import std;
+import mcpp;
+import huxerui.rules;
+
+int main() {
+    huxerui::rules::options options{.sources = {"src/speech.cpp"}};
+    const std::string_view os = mcpp::target_os();
+    const bool android = std::string_view(mcpp::target_env()) == "android";
+    if (android) {
+        options.sources.push_back("platform/android/src/main/cpp/android_speech.cpp");
+    } else if (os == "ios") {
+        options.sources.push_back("platform/ios/src/ios_speech.mm");
+    } else if (os == "macos") {
+        options.sources.push_back("platform/macos/src/macos_speech.mm");
+    } else if (os == "windows") {
+        options.sources.push_back("platform/windows/src/windows_speech.cpp");
+    } else if (os == "linux") {
+        options.sources.push_back("platform/linux/src/linux_speech.cpp");
+    } else if (os == "emscripten") {
+        options.sources.push_back("platform/web/src/web_speech.cpp");
+    } else {
+        options.sources.push_back("src/speech_unavailable.cpp");
+    }
+    return huxerui::rules::configure(std::move(options)) ? 0 : 1;
+}

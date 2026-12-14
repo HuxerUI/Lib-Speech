@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Lib-Speech Preview
+Exec=example_lib_speech
+Icon=example_lib_speech
+Categories=Utility;
+Terminal=false
