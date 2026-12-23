@@ -16,7 +16,7 @@ namespace = "huxerui::speech"
 cpp_modules_gen = false
 
 [dependencies]
-huxerui.huxerui = "0.7.0"
+huxerui.huxerui = "0.9.0"
 
 [targets.huxerui_speech]
 kind = "lib"
