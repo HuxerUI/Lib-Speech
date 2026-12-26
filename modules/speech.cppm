@@ -5,7 +5,7 @@ module;
 #include <typeinfo>
 #include <huxerui/speech.h>
 
-export module Speech;
+export module huxerui.speech;
 
 export import huxerui;
 

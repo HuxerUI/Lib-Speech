@@ -7,10 +7,11 @@ standard = "c++23"
 [package.metadata.huxerui]
 name = "Lib-Speech Preview"
 id   = "org.huxerui.lib.speech.preview"
+resources = "resources"
 
 [dependencies]
-huxerui.huxerui = "0.9.5"
-Lib-Speech = { path = "../.." }
+huxerui.huxerui = "0.9.6"
+huxerui.speech = { path = "../.." }
 
 # `app` is a program on the desktop and the Web and the application's shared library on Android.
 # The platform shell owns the process entry, so each desktop and Apple platform names its own. On
